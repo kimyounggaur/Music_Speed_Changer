@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import WaveSurfer from 'wavesurfer.js';
+import { RecordDeck } from './components/RecordDeck';
 import RegionsPlugin from 'wavesurfer.js/plugins/regions';
 import ZoomPlugin from 'wavesurfer.js/plugins/zoom';
 import {
@@ -434,6 +435,12 @@ function PlayerView({ openSheet }: { openSheet: (sheet: SheetKey) => void }) {
             <Wand2 size={18} />
           </IconButton>
         </div>
+        <RecordDeck
+          trackId={currentTrack.id}
+          title={currentTrack.title || currentTrack.name}
+          isPlaying={playback.isPlaying}
+          reverse={playback.reverse}
+        />
         <WaveformPanel />
         <div className="mt-3">
           <input
@@ -468,7 +475,7 @@ function PlayerView({ openSheet }: { openSheet: (sheet: SheetKey) => void }) {
             type="button"
             aria-label={playback.isPlaying ? '일시정지' : '재생'}
             onClick={() => void togglePlay()}
-            className="tap focus-ring grid place-items-center rounded-md bg-[var(--accent)] text-black"
+            className="tap focus-ring record-transport-button grid place-items-center bg-[var(--accent)] text-black"
           >
             {playback.isPlaying ? <Pause size={24} /> : <Play size={24} />}
           </button>
